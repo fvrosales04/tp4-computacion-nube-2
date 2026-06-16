@@ -1,0 +1,26 @@
+{
+    "name": "Docker in Docker - Codespace",
+    // Imagen base oficial de Microsoft optimizada para entornos de desarrollo (Ubuntu)
+    "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+    
+    // Inclusión de características (Features) externas para extender el contenedor
+    "features": {
+        // Feature oficial que instala el demonio de Docker y habilita el aislamiento DinD
+        "ghcr.io/devcontainers/features/docker-in-docker:2": {
+            "version": "latest",
+            "moby": true
+        }
+    },
+
+    // Personalización automática de las herramientas del entorno de desarrollo
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-azuretools.vscode-docker" // Añade soporte gráfico para la gestión de contenedores en VS Code
+            ]
+        }
+    },
+
+    // Configuración de seguridad para operar con un usuario sin privilegios root
+    "remoteUser": "vscode"
+}
